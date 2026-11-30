@@ -1,0 +1,20 @@
+name: SmartDNS 25.12 SDK check
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: openwrt/gh-action-sdk@7fc2640243284ecc44f4a9c3f749a61746ee02cb
+        env:
+          ARCH: mediatek-filogic-25.12.6
+          PACKAGES: smartdns
+      - uses: actions/upload-artifact@v7
+        with:
+          name: smartdns-25.12.6-filogic
+          path: bin/**/smartdns*.apk
+          if-no-files-found: error
